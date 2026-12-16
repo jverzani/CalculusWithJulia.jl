@@ -22,3 +22,8 @@ script/*
 .travis.yml
 appveyor.yml
 pluto/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
