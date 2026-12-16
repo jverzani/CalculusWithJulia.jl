@@ -93,7 +93,7 @@ function show₋(io::IO, L::Limit; sc=false, ms=0)
 
     hs = [1/10^i for i in n:-1:m] # close to 0
     xsₗ = c .- hs
-    ysₗ = string.(f.(xsₗ))
+    ysₗ = string.(float(f.(xsₗ)))
 
     last_y = nothing
 
