@@ -31,11 +31,11 @@ julia> lim(f, 0)
 -0.1        0.9983341664682815
 ```
 """
-function lim(f::Function, c::Real; n::Int=6, m::Int=1, dir="+-")
+function lim(f, c::Real; n::Int=6, m::Int=1, dir="+-")
     dir = string(dir)
     Limit(f, c, n, m, dir)
 end
-lim(f::Function, c::Real, dir; n::Int=6, m::Int=1) = lim(f,c; n, m, dir=string(dir))
+lim(f, c::Real, dir; n::Int=6, m::Int=1) = lim(f,c; n, m, dir=string(dir))
 
 
 struct Limit{F,R}
@@ -74,7 +74,7 @@ function show₊(io::IO, L::Limit; sc=false, ms=0)
 
     hs = [1/10^i for i in m:n] # close to 0
     xsᵣ = c .+ hs
-    ysᵣ = string.(f.(xsᵣ))
+    ysᵣ = string.(float(f.(xsᵣ)))
 
     last_y = nothing
 
